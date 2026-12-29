@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.27", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
@@ -28,12 +28,12 @@ classifiers = [
 ]
 dependencies = ["django>=5.2"]
 description = "A Django email backend that sends email in the background with Django Tasks, RQ or Django Q2"
+dynamic = ["version"]
 license = "MIT"
 license-files = ["LICENSE"]
 name = "django-tasks-email"
 readme = "README.rst"
 requires-python = ">=3.11"
-version = "0.1.0"
 
 [project.optional-dependencies]
 q2 = ["django-q2"]
@@ -66,6 +66,9 @@ only-include = ["django_tasks_email"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["django_tasks_email"]
+
+[tool.hatch.version]
+source = "vcs"
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
